@@ -21,7 +21,7 @@ target="$arch-apple-macos14.0"
 mkdir -p "$swift_build" "$app/Contents/MacOS"
 cp "$plist" "$app/Contents/Info.plist"
 
-cargo run --locked --release --manifest-path "$renderer_dir/../Cargo.toml" \
+cargo run --locked --release --manifest-path "$renderer_dir/Cargo.toml" \
     --package native-ui-macos --features swift-bindgen --bin native-ui-swift-bindgen \
     --target-dir "$rust_target" -- "$rust_library" "$bindings" \
     --swift-sources --headers --modulemap --module-name "${bridge_name}FFI" \
