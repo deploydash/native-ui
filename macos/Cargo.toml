@@ -1,0 +1,27 @@
+[package]
+name = "native-ui-macos"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Rust snapshot bridge for native-ui's SwiftUI renderer"
+keywords = ["gui", "native", "accessibility"]
+categories = ["gui"]
+
+[features]
+swift-bindgen = ["dep:uniffi"]
+
+[[bin]]
+name = "native-ui-swift-bindgen"
+required-features = ["swift-bindgen"]
+
+[dependencies]
+native-ui = { path = "../core", version = "0.1.0" }
+serde_json = "1"
+uniffi = { version = "=0.33.0", optional = true, default-features = false, features = ["cli"] }
+
+[lints]
+workspace = true

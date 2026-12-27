@@ -1,0 +1,11 @@
+[package]
+name = "native-ui-settings-example"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+native-ui = { path = "../../core" }
+
+[lints]
+workspace = true

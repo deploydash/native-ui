@@ -1,0 +1,26 @@
+[package]
+name = "native-ui-gtk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "GTK4 and libadwaita renderer for the native-ui Rust primitives"
+keywords = ["gui", "native", "accessibility"]
+categories = ["gui"]
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[dependencies]
+native-ui = { path = "../core", version = "0.1.0" }
+gtk = { package = "gtk4", version = "0.11", features = ["v4_18"] }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_4"] }
+
+[dev-dependencies]
+native-ui-settings-example = { path = "../examples/settings" }
+
+[lints]
+workspace = true

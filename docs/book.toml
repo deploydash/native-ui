@@ -1,0 +1,8 @@
+[book]
+title = "Native UI for Rust"
+description = "Write Rust view trees for WinUI, GTK/libadwaita, and SwiftUI."
+language = "en"
+src = "src"
+
+[output.html]
+git-repository-url = "https://github.com/deploydash/native-ui"

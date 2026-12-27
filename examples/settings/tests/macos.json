@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "elements": {
+    "save": { "id": "Settings.Save", "roles": ["AXButton"] },
+    "progress": { "id": "Settings.SavedFields", "roles": ["AXProgressIndicator"] },
+    "profileName": { "id": "Settings.ProfileName", "roles": ["AXTextField"] },
+    "lineWrapping": { "id": "Settings.LineWrapping", "roles": ["AXCheckBox", "AXSwitch"] },
+    "density": { "id": "Settings.PageDensity", "roles": ["AXPopUpButton", "AXComboBox"] },
+    "compact": { "name": "Compact", "roles": ["AXMenuItem"] },
+    "savedProfile": { "id": "Settings.SavedProfile", "roles": ["AXStaticText"] },
+    "advancedTab": { "id": "Settings.Tab.Advanced", "roles": ["AXRadioButton", "AXButton"] },
+    "highlight": { "id": "Settings.HighlightLine", "roles": ["AXCheckBox"] },
+    "fontSize": { "id": "Settings.FontSize", "roles": ["AXSlider"] },
+    "spacing": { "id": "Settings.ParagraphSpacing", "roles": ["AXIncrementor"] },
+    "centered": { "name": "Centered", "roles": ["AXRadioButton"] },
+    "details": { "id": "Settings.Details", "name": "Preview details", "roles": ["AXDisclosureTriangle", "AXButton"] },
+    "notes": { "id": "Settings.Notes", "roles": ["AXTextArea"] },
+    "passphrase": { "id": "Settings.SamplePassphrase", "roles": ["AXTextField"] },
+    "advancedSaved": { "id": "Settings.AdvancedSaved", "roles": ["AXStaticText"] },
+    "profilesTab": { "id": "Settings.Tab.Profiles", "roles": ["AXRadioButton", "AXButton"] },
+    "search": { "id": "Settings.ProfileSearch", "roles": ["AXTextField"] },
+    "clearSearch": { "id": "Settings.ProfileSearch.Clear", "name": "Clear search", "roles": ["AXButton"] },
+    "matches": { "id": "Settings.ProfileMatches", "roles": ["AXStaticText"] },
+    "research": { "name": "Research Notes", "roles": ["AXRow", "AXStaticText", "AXCell"] },
+    "selection": { "id": "Settings.ProfileSelection", "roles": ["AXStaticText"] },
+    "actions": { "id": "Settings.ProfileActions", "roles": ["AXButton", "AXMenuButton", "AXPopUpButton"] },
+    "importProfile": { "name": "Import profile", "roles": ["AXMenuItem"] },
+    "showHelp": { "name": "Show profile help", "roles": ["AXMenuItem"] },
+    "help": { "id": "Settings.ProfileHelp", "roles": ["AXStaticText"] }
+  },
+  "scenarios": [
+    {
+      "name": "Reading",
+      "steps": [
+        { "op": "verify", "target": "save", "expect": { "enabled": false } },
+        { "op": "verify", "target": "progress", "expect": { "percent": 100 } },
+        { "op": "verify", "target": "profileName", "expect": { "text": "Reader" } },
+        { "op": "setValue", "target": "profileName", "value": "River Reader" },
+        { "op": "verify", "target": "lineWrapping", "expect": { "value": false } },
+        { "op": "press", "target": "lineWrapping" },
+        { "op": "verify", "target": "lineWrapping", "expect": { "value": true } },
+        { "op": "press", "target": "density" },
+        { "op": "press", "target": "compact" },
+        { "op": "verify", "target": "progress", "expect": { "percent": 62 } },
+        { "op": "verify", "target": "save", "expect": { "enabled": true } },
+        { "op": "press", "target": "save" },
+        { "op": "verify", "target": "savedProfile", "expect": { "text": "River Reader · Compact · Line wrapping on" } },
+        { "op": "verify", "target": "save", "expect": { "enabled": false } }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "steps": [
+        { "op": "press", "target": "advancedTab" },
+        { "op": "press", "target": "highlight" },
+        { "op": "increment", "target": "fontSize" },
+        { "op": "increment", "target": "fontSize" },
+        { "op": "increment", "target": "fontSize" },
+        { "op": "increment", "target": "spacing" },
+        { "op": "increment", "target": "spacing" },
+        { "op": "increment", "target": "spacing" },
+        { "op": "press", "target": "centered" },
+        { "op": "press", "target": "details" },
+        { "op": "setValue", "target": "notes", "value": "Line one\nLine two" },
+        { "op": "verify", "target": "passphrase", "expect": { "subrole": "AXSecureTextField" } },
+        { "op": "verify", "target": "progress", "expect": { "percent": 37 } },
+        { "op": "press", "target": "save" },
+        { "op": "verify", "target": "advancedSaved", "expect": { "text": "22 pt · 10 px · Centered · Highlight on · 2 note lines" } },
+        { "op": "press", "target": "details" }
+      ]
+    },
+    {
+      "name": "Profiles",
+      "steps": [
+        { "op": "press", "target": "profilesTab" },
+        { "op": "verify", "target": "matches", "expect": { "text": "3 matching profiles" } },
+        { "op": "verify", "target": "search", "expect": { "subrole": "AXSearchField" } },
+        { "op": "typeText", "target": "search", "value": "research" },
+        { "op": "verify", "target": "matches", "expect": { "text": "1 matching profile" } },
+        { "op": "select", "target": "research" },
+        { "op": "verify", "target": "selection", "expect": { "text": "Selected profile: Research Notes" } },
+        { "op": "typeText", "target": "search", "value": "not a profile" },
+        { "op": "verify", "target": "matches", "expect": { "text": "No matching profiles" } },
+        { "op": "press", "target": "clearSearch" },
+        { "op": "verify", "target": "search", "expect": { "value": "" } },
+        { "op": "verify", "target": "matches", "expect": { "text": "3 matching profiles" } },
+        { "op": "verify", "target": "selection", "expect": { "text": "Selected profile: Research Notes" } },
+        { "op": "press", "target": "actions" },
+        { "op": "verify", "target": "importProfile", "expect": { "enabled": false } },
+        { "op": "press", "target": "showHelp" },
+        { "op": "verify", "target": "help", "expect": { "text": "Choose a profile to preview its reading preferences." } }
+      ]
+    }
+  ]
+}

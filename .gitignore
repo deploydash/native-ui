@@ -1,0 +1,5 @@
+/target/
+/.build/
+/.swiftpm/
+/docs/book/
+/examples/settings/macos/build/

@@ -1,0 +1,17 @@
+[package]
+name = "native-ui-settings-macos-example"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+uniffi = { version = "=0.33.0", default-features = false, features = ["macro-scaffolding"] }
+native-ui = { path = "../../../../core" }
+native-ui-macos = { path = "../../../../macos" }
+native-ui-settings-example = { path = "../.." }
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "native-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Native UI primitives for Rust apps targeting WinUI, GTK and SwiftUI"
+keywords = ["gui", "native", "accessibility"]
+categories = ["gui"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+zeroize = "1"
+
+[lints]
+workspace = true

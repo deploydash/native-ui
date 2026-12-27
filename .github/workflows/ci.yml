@@ -1,0 +1,72 @@
+name: Native UI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gtk:
+    name: GTK and portable Rust
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install GTK and accessibility test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libadwaita-1-dev pkg-config \
+            at-spi2-core gir1.2-atspi-2.0 python3-gi xvfb xauth xdotool dbus-daemon
+      - name: Check and test Rust
+        run: |
+          cargo fmt --all -- --check
+          cargo test --locked -p native-ui -p native-ui-gtk -p native-ui-settings-example
+          cargo clippy --locked -p native-ui -p native-ui-gtk -p native-ui-settings-example --all-targets -- -D warnings
+      - name: Verify GTK package archives
+        run: cargo package --locked -p native-ui -p native-ui-gtk
+      - name: Exercise the release example with AT-SPI
+        env:
+          GTK_A11Y: atspi
+          GDK_BACKEND: x11
+        run: |
+          cargo build --locked --release -p native-ui-gtk --example settings
+          xvfb-run -a dbus-run-session -- \
+            /usr/bin/python3 examples/settings/tests/gtk.py target/release/examples/settings
+
+  winui:
+    name: WinUI 3 (x64)
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check WinUI Rust
+        run: cargo clippy --locked -p native-ui-winui --all-targets -- -D warnings
+      - name: Verify WinUI package archives
+        run: cargo package --locked -p native-ui -p native-ui-winui
+      - name: Build the Reading Settings release
+        run: cargo build --locked --release -p native-ui-winui --example settings
+
+  swiftui:
+    name: SwiftUI (macOS)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the Rust bridge
+        run: |
+          cargo test --locked -p native-ui-macos -p native-ui-settings-macos-example
+          cargo clippy --locked -p native-ui-macos -p native-ui-settings-macos-example --all-targets -- -D warnings
+      - name: Verify SwiftUI package archives
+        run: cargo package --locked -p native-ui -p native-ui-macos
+      - name: Build the Swift package and Reading Settings release
+        run: |
+          swift build
+          examples/settings/macos/build.sh
+          test -x 'examples/settings/macos/build/Reading Settings.app/Contents/MacOS/ReadingSettings'
