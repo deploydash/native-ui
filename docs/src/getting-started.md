@@ -42,15 +42,15 @@ and all local dependencies live inside this repository.
 
 ## Add the library to a Rust app
 
-The source packages can be used as Git dependencies. Pin a tag or commit
-for reproducible builds. These are the core package and the Linux renderer.
+Add the core and the renderer from crates.io. For example, a Linux app can
+declare the following dependencies.
 
 ```toml
 [dependencies]
-native-ui = { git = "https://github.com/deploydash/native-ui.git" }
+native-ui = "0.1.0"
 
 [target.'cfg(target_os = "linux")'.dependencies]
-native-ui-gtk = { git = "https://github.com/deploydash/native-ui.git" }
+native-ui-gtk = "0.1.0"
 ```
 
 Use `native-ui-winui` for Windows or `native-ui-macos` for the Apple

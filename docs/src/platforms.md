@@ -42,7 +42,7 @@ open 'examples/settings/macos/build/Reading Settings.app'
 ```
 
 For your own app, add `https://github.com/deploydash/native-ui.git` as a Swift
-package and select the `NativeUI` product. In Rust, build a static library
+package at tag `v0.1.0` and select the `NativeUI` product. In Rust, build a static library
 containing your UniFFI bindings. The bindings expose the snapshot data
 and return action tokens from SwiftUI to their original Rust snapshot.
 The [example bridge](https://github.com/deploydash/native-ui/tree/main/examples/settings/macos/bridge)

@@ -1,6 +1,6 @@
 # Native UI for Rust
 
-[Documentation](https://deploydash.github.io/native-ui/) · [Issues](https://github.com/deploydash/native-ui/issues)
+[Documentation](https://deploydash.github.io/native-ui/) · [crates.io](https://crates.io/crates/native-ui) · [Issues](https://github.com/deploydash/native-ui/issues)
 
 Write a view tree in Rust and render it with WinUI 3 on Windows,
 GTK4/libadwaita on Linux, or SwiftUI on macOS. The framework owns

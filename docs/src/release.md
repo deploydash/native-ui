@@ -11,9 +11,13 @@ Windows and macOS desktop automation runs in interactive sessions.
 
 ## API reference
 
-Browse the [public Rust modules](https://github.com/deploydash/native-ui#workspace)
-from the workspace index. After registry publication, versioned Rust API
-references are built by [docs.rs](https://docs.rs/) from the released crates.
+The [0.1.0 source release](https://github.com/deploydash/native-ui/releases/tag/v0.1.0)
+matches the packages on crates.io:
+[`native-ui`](https://crates.io/crates/native-ui/0.1.0),
+[`native-ui-gtk`](https://crates.io/crates/native-ui-gtk/0.1.0),
+[`native-ui-winui`](https://crates.io/crates/native-ui-winui/0.1.0), and
+[`native-ui-macos`](https://crates.io/crates/native-ui-macos/0.1.0).
+See [the core API reference on docs.rs](https://docs.rs/native-ui/0.1.0/native_ui/).
 
 To build the core reference locally:
 
