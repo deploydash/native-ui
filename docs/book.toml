@@ -5,4 +5,5 @@ language = "en"
 src = "src"
 
 [output.html]
+additional-css = ["theme/gallery.css"]
 git-repository-url = "https://github.com/deploydash/native-ui"

@@ -1,0 +1,36 @@
+.content main:has(.renderer-gallery) {
+    --content-max-width: 1120px;
+}
+
+.renderer-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+    gap: 16px;
+    align-items: start;
+    margin-block: 22px;
+}
+
+.renderer-gallery figure {
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--table-border-color);
+    border-radius: 8px;
+}
+
+.renderer-gallery figcaption {
+    margin-block-end: 8px;
+    font-weight: 600;
+}
+
+.renderer-gallery img {
+    display: block;
+    border-radius: 4px;
+}
+
+.page-wrapper:has(.renderer-gallery) .nav-wide-wrapper {
+    display: none;
+}
+
+.page-wrapper:has(.renderer-gallery) .nav-wrapper {
+    display: block;
+}

@@ -4,6 +4,8 @@ A `View<A>` describes content and application actions. A renderer creates
 native controls and emits typed `Event<A>` values. Keep the view code shared
 and keep APIs from the native toolkits at the renderer or host boundary.
 
+See the [same Reading pane on all three platforms](index.md#one-rust-component-three-native-renderers).
+
 | Primitive | WinUI 3 | GTK4 | SwiftUI |
 |---|---|---|---|
 | Button | Button | GtkButton | Button |

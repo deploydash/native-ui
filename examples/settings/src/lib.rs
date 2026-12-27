@@ -306,6 +306,7 @@ impl Settings {
         )
     }
 
+    // ANCHOR: reading-pane
     pub fn form(&self) -> View<Action> {
         View::surface(
             Surface::Card,
@@ -342,6 +343,7 @@ impl Settings {
             ),
         )
     }
+    // ANCHOR_END: reading-pane
 
     pub fn advanced_form(&self) -> View<Action> {
         View::surface(Surface::Card, View::column(12, [
